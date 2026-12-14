@@ -35,7 +35,7 @@ in_time      (TIMESTAMP)    ：進站或狀態更新時間戳記
 lot_status   (VARCHAR)      ：批號狀態（WAIT 待料中 / RUN 加工中 / DONE 完工）
 ```
 
-**achines（機台主表）**
+**machines（機台主表）**
 ```
 machine_id   (VARCHAR, PK)  ：機台唯一識別碼（如 M-01）
 machine_name (VARCHAR)      ：機台名稱（如 1號射出機、一號鍍膜機）
@@ -45,7 +45,7 @@ status       (VARCHAR)      ：機台狀態（IDLE 閒置 / RUN 運轉中 / DOWN
 **steps（製程站點表）**
 ```
 step_id      (INTEGER, PK)  ：站點代號（如 10、20）
-step_name    (VARCHAR)      ：站點名稱（如 成型站、度膜站）
+step_name    (VARCHAR)      ：站點名稱（如 成型站、鍍膜站）
 ```
 
 **lot_history（生產履歷黑盒子)**
@@ -71,17 +71,17 @@ action_time  (TIMESTAMP)    ：動作發生時間
   * 使用 Pydantic (BaseModel) 進行輸入型別強制檢查；當業務邏輯防呆觸發時，透過 HTTPException(status_code=400) 回傳明確錯誤原因，區分系統異常（500）與產線操作違規（400）。
 
 ## API 端點規格 (API Endpoints)
-* GET /
+* GET/
   功能：確認伺服器運作狀態
   
-* GET /lots
+* GET/lots
   功能：查詢所有在製品批號與當前狀態
   
-* POST /track-in
+* POST/track-in
   功能：執行批號進站，鎖定機台並記錄履歷
   
   Request Body：**{"lot_id": "lot-01", "machine_id": "M-01"}**
-* POST /track-out
+* POST/track-out
   功能：執行批號出站，釋放機台並推進至下一站
   
   Request Body：{"lot_id": "lot-01", "next_step": 20}
