@@ -6,7 +6,7 @@
 
 ## 系統架構 (System Architecture)
 
-採用標準**三層式架構（Three-Tier Architecture）**與**關注點分離（Separation of Concerns）**設計：
+採用標準 **三層式架構（Three-Tier Architecture)** 與**關注點分離（Separation of Concerns）** 設計：
 
 [ Client / Swagger UI (/docs) ]
                │  HTTP / JSON (RESTful API)
