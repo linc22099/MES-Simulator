@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 import psycopg2
 import time
+load_dotenv()  # 加載 .env 檔案中的環境變數
 conn_paramas={
     "host": os.getenv("DB_HOST"),
     "port": os.getenv("DB_PORT"),
@@ -16,7 +17,7 @@ def track_in(lot_id,machine_id):
         # 進入with conn區塊 自動開啟 Transaction (等同 SQL 的 BEGIN)
         with psycopg2.connect(**conn_paramas) as conn:#用psycopg2的connect含式連接資料 **conn_param：把剛剛打包好的字典(conn_param)「拆開(**部分)」，變成 host="localhost", port="5432"... 一個個丟進 connect()
             with conn.cursor() as cur:#cursor我理解為建立一個代理人進行資料庫操控 as cur:存入cur裡面
-                #動作1 帶防呆的狀態更新(lot_sattus != wait且machines.status不是down(停止)才會更新)
+                #動作1 帶防呆的狀態更新(lot_sattus = wait且machines.status不是down(停止)才會更新)
                 update_sql = """
                     UPDATE lots
                     SET lot_status = 'RUN',
@@ -31,7 +32,7 @@ def track_in(lot_id,machine_id):
                 """
                 
                 # 依序填入上面三個 %s
-                cur.execute(update_sql,(machine_id,lot_id,machine_id))
+                cur.execute(update_sql,(machine_id, lot_id, machine_id))
                 
                 # 檢查剛剛改到了幾筆 如果是 0 代表條件不符（被防呆擋下）
                 if cur.rowcount == 0:
@@ -121,5 +122,5 @@ def auto_run_lot(lot_id):#自動化模擬引擎
             break
     print("模擬結束")
 
-#測試區
-auto_run_lot("lot-01")
+if __name__ == "__main__":
+    auto_run_lot("lot-01")
