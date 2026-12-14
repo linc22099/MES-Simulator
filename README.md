@@ -97,7 +97,7 @@ MES-Simulator/
 * **安裝相依套件**
   pip install fastapi uvicorn psycopg2 pydantic
 * **設定資料庫連線**
-  確認本機 PostgreSQL 已建立對應資料表（lots、machines、steps、lot_history），並於 mes_track_in.py 中配置 conn_paramas 連線參數。
+  確認本機PostgreSQL已建立對應資料表（lots、machines、steps、lot_history），並於 mes_track_in.py中配置conn_paramas 連線參數。
 * **啟動 Uvicorn 伺服器**
   uvicorn main:app --reload
 * **進入 Swagger UI 互動測試面板**
